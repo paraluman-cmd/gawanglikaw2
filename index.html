@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lucky Loops PH — Macramé Bracelets & Natural Crystals</title>
+    <meta
+      name="description"
+      content="Lucky Loops PH makes macramé bracelets with natural crystal beads in the Philippines. Choose from 18 rope colours and wrist sizes, and order through Instagram or Facebook."
+    />
+    <link rel="icon" href="images/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#catalog">Skip to catalog</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="Lucky Loops PH home">
+          <span class="brand-mark" data-logo aria-hidden="true">LL</span>
+          <span class="brand-text">
+            <strong>Lucky Loops PH</strong>
+            <small>macramé &amp; natural crystals</small>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Main">
+          <a href="#catalog">Crystals</a>
+          <a href="#colours">Rope colours</a>
+          <a href="#how-to-order">How to order</a>
+          <a href="#about">About</a>
+          <a class="nav-cta" data-link="instagram" href="#how-to-order">Message us</a>
+        </nav>
+
+        <button class="cart-button" type="button" data-open-cart aria-label="Open basket">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 8.5h12L17 20H7L6 8.5Z" stroke="currentColor" stroke-width="1.5" />
+            <path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <span class="cart-button-label">Basket</span>
+          <span class="cart-badge" id="cart-count" hidden>0</span>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-mobile">
+          <span class="sr-only">Menu</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        </div>
+      </div>
+      <div id="site-nav-mobile" class="wrap mobile-nav" hidden>
+        <a href="#catalog">Crystals</a>
+        <a href="#colours">Rope colours</a>
+        <a href="#how-to-order">How to order</a>
+        <a href="#about">About</a>
+        <a data-link="instagram" href="#how-to-order">Message us</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <div class="hero-text">
+            <p class="eyebrow">Macramé &amp; crystal · Philippines</p>
+            <h1>Knotted by hand,<br />worn for luck.</h1>
+            <p class="hero-copy">
+              Hand-knotted macramé bracelets paired with natural crystals, made fresh after you order so every piece feels personal. Pick your stone, choose from <span data-colour-count>18</span> rope colors, and get a fit made for your wrist.
+            </p></p></p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#catalog">Browse bracelets</a>
+              <a class="btn btn-ghost" href="#colours">See all the colours</a>
+            </div>
+            <ul class="hero-facts">
+              <li><span data-setting="madeIn">Biñan, Laguna</span></li>
+              <li>₱119–₱139 by size</li>
+              <li><span data-colour-count>18</span> rope colours</li>
+            </ul>
+          </div>
+          <figure class="hero-logo">
+            <img
+              src="images/logo_720.png"
+              alt="Lucky Loops PH — handmade jewelry"
+              width="720"
+              height="720"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">The catalogue</p>
+              <h2 id="catalog-title">Pick your stone</h2>
+            </div>
+            <p class="section-note">
+              Pick your wrist size — 13-16 cm is ₱119, 17-18 cm is ₱129, 19-20 cm is ₱139. Any
+              crystal, any rope colour. Knotted after you order, so no two are identical. Stone
+              availability changes, so message us to check. Actual product photos, just enhanced for clarity.
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <p class="size-guide">
+              <span>13–16 cm <strong>₱119</strong></span>
+              <span>17–18 cm <strong>₱129</strong></span>
+              <span>19–20 cm <strong>₱139</strong></span>
+            </p>
+            <label class="search">
+              <span class="sr-only">Search the catalogue</span>
+              <input id="search" type="search" placeholder="Search crystals…" autocomplete="off" />
+            </label>
+          </div>
+
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+
+          <div class="grid" id="product-grid"></div>
+
+          <div class="empty" id="empty" hidden>
+            <p>No pieces match that search yet.</p>
+            <button class="btn btn-ghost" type="button" id="clear-filters">Show everything</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="colours" class="colours" aria-labelledby="colours-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Rope colours</p>
+              <h2 id="colours-title">The full rope set</h2>
+            </div>
+            <p class="section-note">
+              Each bracelet is made to order from 0.8 mm Chinese knotting cord, so the colour is
+              entirely yours. Tell us the shade name when you message us.
+            </p>
+          </div>
+
+          <ul class="colour-list" id="colour-list"></ul>
+
+          <p class="colour-note">
+            Screen colours can differ slightly from the actual cord. Ask us for a photo of the
+            exact spool before you decide.
+          </p>
+        </div>
+      </section>
+
+      <section id="how-to-order" class="steps" aria-labelledby="steps-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">How to order</p>
+              <h2 id="steps-title">Three easy steps</h2>
+            </div>
+          </div>
+          <ol class="step-list">
+            <li>
+              <span class="step-num">1</span>
+              <h3>Choose stone, size and colour</h3>
+              <p>
+                Tap a bracelet, pick your wrist size and rope colour, then add it to your basket.
+                Build as many as you like.
+              </p>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <h3>Save or send your basket</h3>
+              <p>
+                Save the order image or copy the summary, then send it to us on Instagram or
+                Facebook for confirmation. There is no checkout on this website — we arrange
+                payment and delivery in chat. We confirm the total <strong>including the shipping
+                fee</strong>, plus the timeline.
+              </p>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <h3>Pay and wait happily</h3>
+              <p>
+                Full payment confirms your order. Send it through GCash or Maya, and we knot and
+                ship your bracelet right after.
+              </p>
+            </li>
+          </ol>
+          <div class="steps-actions">
+            <a class="btn btn-primary" data-link="instagram" href="#">Message us on Instagram</a>
+            <a class="btn btn-ghost" data-link="facebook" href="#">Follow on Facebook</a>
+          </div>
+          <p class="steps-shipping">
+            Free shipping for orders ₱2,000 and up. Below that, the shipping fee is quoted when
+            you message us.
+          </p>
+        </div>
+      </section>
+
+      <section id="about" class="about" aria-labelledby="about-title">
+        <div class="wrap about-inner">
+          <div>
+            <p class="eyebrow">About the shop</p>
+            <h2 id="about-title">A spool, a bowl of stones.</h2>
+            <p>
+              Lucky Loops PH began with a spool of Chinese knotting cord and a bowl of crystal beads
+              on the table. We started knotting bracelets for friends, then for their friends, and
+              the bowl never quite emptied.
+            </p>
+            <p>
+              Every piece is still knotted by hand, one at a time, with a natural stone chosen for
+              it. If you want a stone we do not list yet, or a colour you do not see, ask — we
+              probably have it in the drawer.
+            </p>
+          </div>
+          <dl class="about-facts">
+            <div>
+              <dt>Made by</dt>
+              <dd data-setting="maker">One pair of hands</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd data-setting="madeIn">Biñan, Laguna</dd>
+            </div>
+            <div>
+              <dt>Lead time</dt>
+              <dd data-setting="leadTime">1–2 days</dd>
+            </div>
+            <div>
+              <dt>Payment</dt>
+              <dd data-setting="payment">GCash or Maya</dd>
+            </div>
+            <div>
+              <dt>Shipping</dt>
+              <dd data-setting="shipping">Nationwide</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark" data-logo aria-hidden="true">LL</span>
+          <div>
+            <strong>Lucky Loops PH</strong>
+            <p>Macramé bracelets with natural crystals.</p>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#catalog">Crystals</a>
+          <a href="#colours">Rope colours</a>
+          <a href="#how-to-order">How to order</a>
+        </div>
+        <div class="footer-contact">
+          <a data-link="instagram" href="#">Instagram</a>
+          <a data-link="facebook" href="#">Facebook</a>
+          <a data-link="email" href="#">Email</a>
+        </div>
+      </div>
+      <div class="wrap footer-legal">
+        <p>© <span id="year">2026</span> Lucky Loops PH. All rights reserved.</p>
+        <p>Natural stones vary in colour and pattern. Prices may change without notice.</p>
+      </div>
+    </footer>
+
+    <dialog id="product-dialog" class="product-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+      <div class="dialog-body">
+        <div class="dialog-art" id="dialog-art" aria-hidden="true">
+          <div class="bracelet-preview" id="bracelet-preview">
+            <p class="preview-label">Your bracelet</p>
+            <div class="preview-stage" id="preview-stage"></div>
+            <p class="preview-caption" id="preview-caption"></p>
+          </div>
+        </div>
+        <div class="dialog-info">
+          <p class="eyebrow" id="dialog-category"></p>
+          <h2 id="dialog-title"></h2>
+          <p class="dialog-price" id="dialog-price"></p>
+          <p id="dialog-blurb"></p>
+
+          <p class="dialog-pick-label">
+            Stone <span class="pick-value" id="dialog-stone-name"></span>
+          </p>
+          <div class="dialog-stones" id="dialog-stones" role="group" aria-label="Choose stone"></div>
+
+          <p class="dialog-pick-label">
+            Rope colour <span class="pick-value" id="dialog-colour-name"></span>
+          </p>
+          <div class="dialog-colours" id="dialog-colours" role="group" aria-label="Choose rope colour"></div>
+
+          <p class="dialog-pick-label" id="size-pick-label">Wrist size</p>
+          <div class="dialog-sizes" id="dialog-sizes" role="group" aria-labelledby="size-pick-label"></div>
+
+          <ul class="dialog-details" id="dialog-details"></ul>
+          <div class="dialog-actions">
+            <button class="btn btn-primary" id="dialog-add" type="button">Add to basket</button>
+            <button class="btn btn-ghost" type="button" data-close-dialog>Keep browsing</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="copy-dialog" class="copy-dialog" aria-labelledby="copy-title">
+      <button class="dialog-close" type="button" data-close-copy aria-label="Close">×</button>
+      <div class="copy-body">
+        <p class="eyebrow">Almost done</p>
+        <h2 id="copy-title">Your order</h2>
+        <p>Copy this and paste it into Instagram or Messenger.</p>
+        <textarea id="copy-text" readonly spellcheck="false"></textarea>
+        <div class="dialog-actions">
+          <button class="btn btn-primary" type="button" id="copy-again">Copy</button>
+          <button class="btn btn-ghost" type="button" data-close-copy>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+      aria-hidden="true"
+    >
+      <header class="cart-head">
+        <div class="cart-head-brand">
+          <span class="brand-mark cart-mark" data-logo aria-hidden="true">LL</span>
+          <div>
+            <p class="eyebrow">Your basket</p>
+            <h2 id="cart-title">Order summary</h2>
+            <p class="cart-checkout">No online checkout — send your basket screenshot to us on Instagram or Facebook to confirm.</p>
+          </div>
+        </div>
+        <button class="cart-close" type="button" data-close-cart aria-label="Close basket">×</button>
+      </header>
+
+      <div class="cart-scroll">
+        <ul class="cart-items" id="cart-items"></ul>
+        <div class="cart-empty" id="cart-empty">
+          <p>Nothing here yet. Pick a stone to start.</p>
+          <button class="btn btn-ghost" type="button" data-close-cart>Browse crystals</button>
+        </div>
+      </div>
+
+      <footer class="cart-foot">
+        <div class="cart-location">
+          <span>Deliver to</span>
+          <select id="cart-province">
+            <option value="">Choose province…</option>
+          </select>
+          <select id="cart-city" disabled>
+            <option value="">Choose city…</option>
+          </select>
+        </div>
+        <div class="cart-line">
+          <span>Bracelets</span>
+          <span id="cart-subtotal">₱0</span>
+        </div>
+        <div class="cart-line">
+          <span>Shipping</span>
+          <span id="cart-shipping-fee">Choose city</span>
+        </div>
+        <p class="cart-shipping-hint" id="cart-shipping-hint" hidden></p>
+        <div class="cart-total-row">
+          <span>Total</span>
+          <strong id="cart-total">₱0</strong>
+        </div>
+        <p class="cart-shipping" id="cart-shipping-note">
+          Choose your location to see the shipping fee.
+        </p>
+        <p class="cart-note">
+          Handmade in 1–2 days (3–5 for sold-out colour) · GCash or Maya · Nationwide via J&amp;T
+        </p>
+        <p class="cart-handles">
+          instagram.com/luckyloopsph · facebook.com/luckyloopsph
+        </p>
+        <div class="cart-actions">
+          <button class="btn btn-primary" id="cart-save" type="button">Save image</button>
+          <button class="btn btn-ghost" id="cart-copy" type="button">Copy order</button>
+        </div>
+        <button class="cart-clear" id="cart-clear" type="button">Clear basket</button>
+      </footer>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/locations.js"></script>
+    <script src="js/rates.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
