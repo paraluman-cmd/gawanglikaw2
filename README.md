@@ -3,7 +3,7 @@
 Plain HTML, CSS and JavaScript. No build step, no npm install, no database.
 Open `index.html` in a browser and it works.
 
-**Products:** macramé bracelets with natural crystal beads — 27 crystals, 18 rope colours.
+**Products:** macramé bracelets with natural crystal beads — 27 crystals, 17 rope colours.
 **Material:** 0.8 mm Chinese knotting cord.
 **Prices:** wrist size in 1 cm steps, 13–20 cm — 13–16 cm ₱149, 17–18 cm ₱159, 19–20 cm ₱169.
 **Look:** taken from the shop logo — wine `#4e020b`, gold `#c9a44c`, ivory `#fbf7f0`.
@@ -55,20 +55,20 @@ To change the photo: save the new one as `images/hero.jpg` (landscape,
 
 ## Rope colour swatches
 
-Each circle shows a real crop of the cord, taken from the spool photo.
+Each circle shows a flat colour dot for now. Real cord crops can be used
+again by setting `swatchSprite: "images/swatches.jpg"` in `js/products.js`
+and re-cutting the sprite to match the list.
 
 - `images/ropes.png` — master flat-lay (18 spools, 6 × 3)
-- `images/swatches.jpg` — 6 × 3 sprite (128 px cells) cut from the master,
-  used by the site
+- `images/swatches.jpg` — 6 × 3 sprite (128 px cells) cut from the master
 
-`ROPE_COLORS` in `js/products.js` is ordered row by row to match the sprite:
+`ROPE_COLORS` in `js/products.js` is the list of available rope colours:
 Champagne, Antique Gold, Marigold, Coral Blush, Crimson, Oxblood / Sea Glass,
-Deep Forest, Moss, Mint, Azure, Indigo / Petal, Mauve, Fuchsia, Lavender,
+Deep Forest, Mint, Azure, Indigo / Petal, Mauve, Fuchsia, Lavender,
 Violet, Black.
 
-If you add or reorder colours, the sprite must be rebuilt to match. Send the
-new flat-lay and the order will be re-cut. Set `swatchSprite: ""` to fall back
-to plain colour circles (the `hex` values are sampled from the same photo).
+Moss is not listed for now (its photo is not uploaded yet). To bring it
+back, re-add it to `ROPE_COLORS` and rebuild the sprite to match.
 
 ## Editing the catalogue
 
