@@ -671,9 +671,6 @@ img {
 .card.is-soldout .card-art {
   filter: grayscale(0.5) brightness(0.94);
 }
-.card.is-soldout .price {
-  color: var(--ink-soft);
-}
 .grid-divider {
   grid-column: 1 / -1;
   display: flex;
@@ -714,26 +711,30 @@ img {
   color: var(--wine);
 }
 
-.card-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.4rem;
-  padding-top: 0.55rem;
-  border-top: 1px solid var(--line);
+.card-benefits {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.18rem 0.5rem;
+  margin: 0.5rem 0 0.1rem;
+  font-size: 0.73rem;
+  line-height: 1.35;
 }
-
-.price {
+.card-benefits dt {
+  color: var(--gold-deep);
   font-weight: 600;
-  color: var(--ink);
   letter-spacing: 0.02em;
 }
-
-.made-to-order {
+.card-benefits dd {
+  margin: 0;
   color: var(--ink-soft);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+}
+
+.benefits-disclaimer {
+  margin: 1.6rem 0 0;
+  font-size: 0.73rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  font-style: italic;
 }
 
 /* ---------- Colour swatches ---------- */
@@ -1204,28 +1205,51 @@ img {
 .dialog-stones {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.6rem 0.35rem;
 }
 .stone-pick {
+  width: 68px;
+  border: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ink-soft);
+}
+.stone-dot {
+  display: block;
   width: 30px;
   height: 30px;
+  flex: none;
   border-radius: 50%;
   border: 1px solid rgba(43, 17, 25, 0.18);
-  padding: 0;
-  cursor: pointer;
   background:
     radial-gradient(circle at 35% 30%, rgba(255,255,255,0.45), transparent 45%),
     linear-gradient(160deg, var(--stone-a, #d8d0dd), var(--stone-b, #8a7a96));
   box-shadow: inset 0 -3px 6px rgba(0,0,0,0.18);
 }
-.stone-pick:hover,
-.stone-pick:focus-visible {
+.stone-label {
+  max-width: 68px;
+  font-size: 0.66rem;
+  line-height: 1.15;
+  text-align: center;
+}
+.stone-pick:hover .stone-dot,
+.stone-pick:focus-visible .stone-dot {
   outline: 2px solid var(--gold-light);
   outline-offset: 2px;
 }
-.stone-pick.is-selected {
+.stone-pick.is-selected .stone-dot {
   outline: 2px solid var(--gold-deep);
   outline-offset: 2px;
+}
+.stone-pick.is-selected .stone-label {
+  color: var(--wine);
+  font-weight: 600;
 }
 .stone-pick.is-soldout {
   opacity: 0.45;
