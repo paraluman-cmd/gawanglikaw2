@@ -416,7 +416,7 @@
   function renderCard(product) {
     var card = el("button", "card" + (product.soldOut ? " is-soldout" : ""));
     card.type = "button";
-    card.setAttribute("aria-label", "View " + product.name + ", from " + formatPrice(MIN_PRICE));
+    card.setAttribute("aria-label", "View " + product.name);
 
     var art = artFor(product);
     if (product.soldOut) {
@@ -430,10 +430,19 @@
     body.appendChild(el("span", "card-cat", "Adjustable macramé"));
     body.appendChild(el("span", "card-name", product.name));
 
-    var row = el("div", "card-row");
-    row.appendChild(el("span", "price", "from " + formatPrice(MIN_PRICE)));
-    row.appendChild(el("span", "made-to-order", product.soldOut ? "Restocking" : "Handmade"));
-    body.appendChild(row);
+    var benefits = typeof CRYSTAL_BENEFITS !== "undefined" && CRYSTAL_BENEFITS[product.id];
+    if (benefits) {
+      var list = el("dl", "card-benefits");
+      [
+        ["Physical", benefits.physical],
+        ["Emotional", benefits.emotional],
+        ["Spiritual", benefits.spiritual],
+      ].forEach(function (pair) {
+        list.appendChild(el("dt", "benefit-label", pair[0]));
+        list.appendChild(el("dd", "benefit-text", pair[1]));
+      });
+      body.appendChild(list);
+    }
 
     card.appendChild(body);
     card.addEventListener("click", function () {
@@ -731,6 +740,9 @@
       button.setAttribute("title", product.name + (product.soldOut ? " (restocking)" : ""));
       button.setAttribute("aria-pressed", String(currentProduct && currentProduct.id === product.id));
       if (currentProduct && currentProduct.id === product.id) button.classList.add("is-selected");
+
+      button.appendChild(el("span", "stone-dot"));
+      button.appendChild(el("span", "stone-label", product.name));
 
       button.addEventListener("click", function () {
         selectDialogProduct(product);

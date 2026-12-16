@@ -38,7 +38,7 @@ const SHOP = {
 
   // Sprite sheet of real cord crops (6 × 3) used inside the colour
   // swatches. Leave "" to fall back to flat colour circles.
-  swatchSprite: "images/swatches.jpg",
+  swatchSprite: "",
 
   // Fill these in when ready. Empty strings hide the link.
   facebook: "https://www.facebook.com/luckyloopsph/",
@@ -81,7 +81,6 @@ const ROPE_COLORS = [
   { name: "Oxblood", hex: "#800410" },
   { name: "Sea Glass", hex: "#b0dfd2" },
   { name: "Deep Forest", hex: "#12402f" },
-  { name: "Moss", hex: "#c4dc70" },
   { name: "Mint", hex: "#81e0cf" },
   { name: "Azure", hex: "#0190df" },
   { name: "Indigo", hex: "#1021b0" },
@@ -128,6 +127,131 @@ const CRYSTAL_TONES = {
   opalite: ["#f0f2ec", "#a6b0aa"],
   sodalite: ["#8299d8", "#1d2e68"],
   "black-tourmaline": ["#4a4652", "#121116"],
+};
+
+/* Traditional crystal associations shown under each catalogue photo.
+   Keyed by product id. These are beliefs, not medical claims. */
+const CRYSTAL_BENEFITS = {
+  amethyst: {
+    physical: "Promotes restful sleep and relaxation.",
+    emotional: "Eases stress and anxiety.",
+    spiritual: "Enhances intuition and spiritual awareness.",
+  },
+  "black-moonstone": {
+    physical: "Associated with hormonal balance and feminine wellness.",
+    emotional: "Encourages emotional stability and new beginnings.",
+    spiritual: "Strengthens intuition and inner connection.",
+  },
+  "blue-lace-agate": {
+    physical: "Traditionally associated with throat wellness.",
+    emotional: "Calms the mind and eases nervousness.",
+    spiritual: "Encourages peaceful communication.",
+  },
+  "blue-selenite": {
+    physical: "Associated with relaxation and restful energy.",
+    emotional: "Helps release emotional tension.",
+    spiritual: "Promotes clarity and spiritual cleansing.",
+  },
+  "carnelian-money-coin": {
+    physical: "Associated with vitality and physical energy.",
+    emotional: "Boosts confidence, courage, and motivation.",
+    spiritual: "Attracts abundance and encourages success.",
+  },
+  citrine: {
+    physical: "Associated with energy and vitality.",
+    emotional: "Encourages happiness and positivity.",
+    spiritual: "Symbolizes prosperity, abundance, and manifestation.",
+  },
+  "golden-ruti": {
+    physical: "Associated with energy and vitality.",
+    emotional: "Promotes confidence and mental clarity.",
+    spiritual: "Enhances manifestation and spiritual growth.",
+  },
+  "green-aventurine": {
+    physical: "Traditionally associated with heart wellness.",
+    emotional: "Encourages optimism and emotional healing.",
+    spiritual: "Attracts luck, growth, and new opportunities.",
+  },
+  labradorite: {
+    physical: "Associated with energy balance.",
+    emotional: "Encourages strength during change.",
+    spiritual: "Enhances intuition and spiritual protection.",
+  },
+  "lapis-lazuli": {
+    physical: "Traditionally associated with throat and head wellness.",
+    emotional: "Encourages self-confidence and self-expression.",
+    spiritual: "Promotes wisdom and spiritual awareness.",
+  },
+  "madagascar-rose-quartz": {
+    physical: "Associated with heart wellness.",
+    emotional: "Encourages self-love and emotional healing.",
+    spiritual: "Promotes love, compassion, and harmony.",
+  },
+  "obsidian-money-coin": {
+    physical: "Associated with grounding and balance.",
+    emotional: "Helps release negativity and emotional blockages.",
+    spiritual: "Offers protection and grounding energy.",
+  },
+  "orange-carnelian": {
+    physical: "Associated with vitality and motivation.",
+    emotional: "Inspires creativity and confidence.",
+    spiritual: "Encourages passion and personal power.",
+  },
+  "peach-cat-eyes": {
+    physical: "Associated with vitality and balance.",
+    emotional: "Encourages calmness and confidence.",
+    spiritual: "Symbolizes protection and positive energy.",
+  },
+  "pink-selenite": {
+    physical: "Associated with relaxation.",
+    emotional: "Encourages emotional peace and self-love.",
+    spiritual: "Promotes loving and calming energy.",
+  },
+  "purple-agate": {
+    physical: "Associated with balance and relaxation.",
+    emotional: "Encourages emotional stability.",
+    spiritual: "Promotes inner peace and spiritual awareness.",
+  },
+  "red-carnelian": {
+    physical: "Associated with strength and vitality.",
+    emotional: "Builds courage and motivation.",
+    spiritual: "Encourages passion and personal power.",
+  },
+  "red-jasper": {
+    physical: "Associated with stamina and physical strength.",
+    emotional: "Promotes courage and emotional stability.",
+    spiritual: "Encourages grounding and protection.",
+  },
+  rhodonite: {
+    physical: "Associated with heart wellness.",
+    emotional: "Supports forgiveness and emotional healing.",
+    spiritual: "Encourages compassion and unconditional love.",
+  },
+  "rose-quartz": {
+    physical: "Associated with heart wellness.",
+    emotional: "Promotes self-love and emotional healing.",
+    spiritual: "Attracts love, compassion, and harmony.",
+  },
+  selenite: {
+    physical: "Associated with relaxation and rest.",
+    emotional: "Encourages mental clarity and calmness.",
+    spiritual: "Symbolizes cleansing and spiritual purification.",
+  },
+  "strawberry-quartz": {
+    physical: "Associated with heart wellness.",
+    emotional: "Encourages joy, love, and positivity.",
+    spiritual: "Attracts loving energy and emotional harmony.",
+  },
+  "taiwan-green-jade": {
+    physical: "Traditionally associated with balance and wellness.",
+    emotional: "Encourages peace, harmony, and confidence.",
+    spiritual: "Symbolizes luck, prosperity, and protection.",
+  },
+  "yellow-fluorite": {
+    physical: "Associated with mental energy and focus.",
+    emotional: "Encourages positivity and confidence.",
+    spiritual: "Promotes clarity and personal growth.",
+  },
 };
 
 const PRODUCTS = [
