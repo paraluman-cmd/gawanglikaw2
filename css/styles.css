@@ -585,11 +585,18 @@ img {
 }
 
 .result-count {
-  margin: 0 0 1.5rem;
+  margin: 0 0 0.4rem;
   color: var(--ink-soft);
   font-size: 0.8rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.catalog-hint {
+  margin: 0 0 1.5rem;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.4;
 }
 
 /* ---------- Product grid ---------- */
@@ -1797,6 +1804,33 @@ img {
   .size-guide strong {
     font-size: 0.74rem;
     padding: 0.16rem 0.5rem;
+  }
+
+  /* two bracelets per row on a phone */
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.7rem;
+  }
+  .card-body {
+    padding: 0.7rem 0.65rem 0.85rem;
+    gap: 0.2rem;
+  }
+  .card-name {
+    font-size: 1.02rem;
+  }
+  .card-benefits {
+    font-size: 0.62rem;
+    gap: 0.12rem 0.3rem;
+    margin-top: 0.4rem;
+  }
+  .card-benefits dt {
+    font-size: 0.58rem;
+  }
+  .badge {
+    top: 0.45rem;
+    left: 0.45rem;
+    padding: 0.2rem 0.4rem;
+    font-size: 0.55rem;
   }
 
   /* product popup: full width, tighter padding, shorter art */
