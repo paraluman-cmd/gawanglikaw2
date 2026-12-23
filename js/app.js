@@ -1,4 +1,4 @@
-/* Lucky Loops PH — catalogue, product dialog and basket. Vanilla JS, no dependencies. */
+/* Gawang Likaw - catalogue, product dialog and basket. Vanilla JS, no dependencies. */
 
 (function () {
   "use strict";
@@ -39,10 +39,9 @@
     })[0];
   }
 
-  function findSize(id) {
-    return SIZES.filter(function (size) {
-      return size.id === id;
-    })[0];
+  // One fixed size and price for every bracelet; ignore any old sizeId in saved baskets.
+  function findSize() {
+    return SIZES[0];
   }
 
   function findColour(name) {
@@ -481,8 +480,9 @@
         }).length;
         count.textContent =
           list.length +
-          " crystals · from " +
+          " crystals · " +
           formatPrice(MIN_PRICE) +
+          " each" +
           (restocking ? " · " + restocking + " restocking" : "");
       } else {
         count.textContent = list.length + " of " + PRODUCTS.length + " pieces shown";
@@ -771,28 +771,6 @@
     renderBraceletPreview();
   }
 
-  function renderDialogSizes() {
-    var host = document.getElementById("dialog-sizes");
-    if (!host) return;
-    host.innerHTML = "";
-
-    SIZES.forEach(function (size) {
-      var button = el("button", "filter");
-      button.type = "button";
-      button.setAttribute("aria-pressed", String(size.id === dialogSizeID));
-      button.setAttribute("aria-label", size.label + " — " + formatPrice(size.price));
-      button.appendChild(el("span", "", size.label));
-      button.appendChild(el("span", "filter-price", formatPrice(size.price)));
-      button.addEventListener("click", function () {
-        dialogSizeID = size.id;
-        renderDialogSizes();
-        document.getElementById("dialog-price").textContent = formatPrice(size.price);
-        renderDialogDetails();
-      });
-      host.appendChild(button);
-    });
-  }
-
   function renderDialogColours() {
     var host = document.getElementById("dialog-colours");
     if (!host) return;
@@ -839,7 +817,6 @@
       product.name + (product.soldOut ? " (restocking soon)" : "");
 
     renderDialogStones();
-    renderDialogSizes();
     renderDialogColours();
 
     renderBraceletPreview();
@@ -1107,7 +1084,7 @@
   /* ---------- share the order ---------- */
 
   function orderText() {
-    var lines = ["Hi Lucky Loops PH! I'd like to order:", ""];
+    var lines = ["Hi Gawang Likaw! I'd like to order:", ""];
 
     basket.forEach(function (item, index) {
       var product = findProduct(item.productId);
@@ -1259,12 +1236,12 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.font = "56px Marcellus, Georgia, serif";
-        ctx.fillText("LL", width / 2, y + 82);
+        ctx.fillText("GL", width / 2, y + 82);
         y += 210;
 
         ctx.fillStyle = "#4e020b";
         ctx.font = "44px Marcellus, Georgia, serif";
-        ctx.fillText("LUCKY LOOPS PH", width / 2, y);
+        ctx.fillText("GAWANG LIKAW", width / 2, y);
         y += 34;
         ctx.fillStyle = "#756162";
         ctx.font = "21px Jost, Arial, sans-serif";
@@ -1359,11 +1336,11 @@
 
       ctx.fillStyle = "#4e020b";
       ctx.font = "22px Jost, Arial, sans-serif";
-      ctx.fillText("Message us to order · instagram.com/luckyloopsph", width / 2, footer);
+      ctx.fillText("Message us to order · instagram.com/gawanglikaw", width / 2, footer);
 
       ctx.fillStyle = "#756162";
       ctx.font = "20px Jost, Arial, sans-serif";
-      ctx.fillText("facebook.com/luckyloopsph", width / 2, footer + 36);
+      ctx.fillText("facebook.com/gawanglikawph", width / 2, footer + 36);
       ctx.fillText("Handmade in 1–2 days (3–5 for sold-out colour) · GCash or Maya · J&T", width / 2, footer + 72);
       ctx.fillText(
         hasLocation
@@ -1389,7 +1366,7 @@
     var url = URL.createObjectURL(blob);
     var link = document.createElement("a");
     link.href = url;
-    link.download = "lucky-loops-order.png";
+    link.download = "gawang-likaw-order.png";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

@@ -1,5 +1,5 @@
 /*
- * Lucky Loops PH — shop settings and product data.
+ * Gawang Likaw — shop settings and product data.
  * This is the only file you need to edit to change the catalog.
  *
  * HOW TO EDIT
@@ -10,11 +10,11 @@
  * 3. To use a real photo, put the file in images/ and set
  *    image: "images/your-photo.jpg". Leave image: "" to show a
  *    coloured tile instead.
- * 4. Wrist sizes and prices live in SIZES below, not on the products.
+ * 4. The fixed size and price live in SIZES below, not on the products.
  */
 
 const SHOP = {
-  name: "Lucky Loops PH",
+  name: "Gawang Likaw",
   tagline: "macramé & natural crystals",
   maker: "One pair of hands, a spool of cord, a bowl of stones",
   madeIn: "Biñan, Laguna",
@@ -23,10 +23,10 @@ const SHOP = {
   shipping: "Nationwide via J&T",
 
   // Orders at or above this amount (in pesos) get free shipping.
-  freeShippingFrom: 2000,
+  freeShippingFrom: 2500,
 
   // Put your logo in images/ and set the path here, e.g. "images/logo.png".
-  // Leave "" to use the simple LL monogram.
+  // Leave "" to use the simple GL monogram.
   logo: "images/knot_emblem_96.png",
   logoFull: "images/logo_720.png",
 
@@ -41,22 +41,14 @@ const SHOP = {
   swatchSprite: "",
 
   // Fill these in when ready. Empty strings hide the link.
-  facebook: "https://www.facebook.com/luckyloopsph/",
-  instagram: "https://www.instagram.com/luckyloopsph/",
+  facebook: "https://www.facebook.com/gawanglikawph/",
+  instagram: "https://www.instagram.com/gawanglikaw/",
   email: "",
 };
 
-/* Wrist sizes and what each one costs. The chosen size sets the price
-   everywhere — on the cards, in the product dialog and in the basket. */
+/* One fixed size and one price for every bracelet. */
 const SIZES = [
-  { id: "13", label: "13 cm", price: 119 },
-  { id: "14", label: "14 cm", price: 119 },
-  { id: "15", label: "15 cm", price: 119 },
-  { id: "16", label: "16 cm", price: 119 },
-  { id: "17", label: "17 cm", price: 129 },
-  { id: "18", label: "18 cm", price: 129 },
-  { id: "19", label: "19 cm", price: 139 },
-  { id: "20", label: "20 cm", price: 139 },
+  { id: "adjustable", label: "16 cm adjustable", price: 119 },
 ];
 
 /* Shipping: J&T from Biñan.
@@ -267,7 +259,7 @@ const PRODUCTS = [
       Crystal: "Amethyst",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -282,7 +274,7 @@ const PRODUCTS = [
       Crystal: "Rose Quartz",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -297,7 +289,7 @@ const PRODUCTS = [
       Crystal: "Madagascar Rose Quartz",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -312,7 +304,7 @@ const PRODUCTS = [
       Crystal: "Strawberry Quartz",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -327,7 +319,7 @@ const PRODUCTS = [
       Crystal: "Citrine",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -342,7 +334,7 @@ const PRODUCTS = [
       Crystal: "Golden Rutilated Quartz",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -357,7 +349,7 @@ const PRODUCTS = [
       Crystal: "Lapis Lazuli",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -373,7 +365,7 @@ const PRODUCTS = [
       Crystal: "Obsidian",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -388,7 +380,7 @@ const PRODUCTS = [
       Crystal: "Black Moonstone",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -404,7 +396,7 @@ const PRODUCTS = [
       Crystal: "Moonstone",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -419,7 +411,7 @@ const PRODUCTS = [
       Crystal: "Red Carnelian",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -434,7 +426,7 @@ const PRODUCTS = [
       Crystal: "Orange Carnelian",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -449,7 +441,7 @@ const PRODUCTS = [
       Crystal: "Purple Agate",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -464,7 +456,7 @@ const PRODUCTS = [
       Crystal: "Green Aventurine",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -479,7 +471,7 @@ const PRODUCTS = [
       Crystal: "Selenite",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -495,7 +487,7 @@ const PRODUCTS = [
       Crystal: "Clear Quartz",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -510,7 +502,7 @@ const PRODUCTS = [
       Crystal: "Pink Selenite",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -525,7 +517,7 @@ const PRODUCTS = [
       Crystal: "Blue Selenite",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -540,7 +532,7 @@ const PRODUCTS = [
       Crystal: "Labradorite",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -555,7 +547,7 @@ const PRODUCTS = [
       Crystal: "Red Jasper",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -570,7 +562,7 @@ const PRODUCTS = [
       Crystal: "Yellow Fluorite",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -585,7 +577,7 @@ const PRODUCTS = [
       Crystal: "Peach Cat's Eye",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -601,7 +593,7 @@ const PRODUCTS = [
       Crystal: "Tiger's Eye",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -616,7 +608,7 @@ const PRODUCTS = [
       Crystal: "Blue Lace Agate",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -631,7 +623,7 @@ const PRODUCTS = [
       Crystal: "Rhodonite",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -646,7 +638,7 @@ const PRODUCTS = [
       Crystal: "Carnelian, coin cut",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -661,7 +653,7 @@ const PRODUCTS = [
       Crystal: "Obsidian, coin cut",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -676,7 +668,7 @@ const PRODUCTS = [
       Crystal: "Taiwan Green Jade",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -692,7 +684,7 @@ const PRODUCTS = [
       Crystal: "Aquamarine",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -708,7 +700,7 @@ const PRODUCTS = [
       Crystal: "Opalite",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -724,7 +716,7 @@ const PRODUCTS = [
       Crystal: "Sodalite",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
   {
@@ -740,7 +732,7 @@ const PRODUCTS = [
       Crystal: "Black Tourmaline",
       Rope: "0.8 mm Chinese knotting cord",
       Closure: "Adjustable slider",
-      Size: "13–20 cm",
+      Size: "16 cm adjustable",
     },
   },
 ];
