@@ -1,11 +1,11 @@
-# Lucky Loops PH — simple catalogue website
+# Gawang Likaw — simple catalogue website
 
 Plain HTML, CSS and JavaScript. No build step, no npm install, no database.
 Open `index.html` in a browser and it works.
 
-**Products:** macramé bracelets with natural crystal beads — 27 crystals, 17 rope colours.
+**Products:** macramé bracelets with natural crystal beads — 32 crystals, 17 rope colours.
 **Material:** 0.8 mm Chinese knotting cord.
-**Prices:** wrist size in 1 cm steps, 13–20 cm — 13–16 cm ₱149, 17–18 cm ₱159, 19–20 cm ₱169.
+**Price:** ₱119 each — one fixed 16 cm adjustable fit.
 **Look:** taken from the shop logo — wine `#4e020b`, gold `#c9a44c`, ivory `#fbf7f0`.
 
 ## Files
@@ -14,7 +14,7 @@ Open `index.html` in a browser and it works.
 index.html         page structure and copy
 css/styles.css     all styling and colour tokens
 js/products.js     shop details + bracelets + rope colours  ← edit this
-js/app.js          catalogue, size + colour picker, basket, order image
+js/app.js          catalogue, stone + colour picker, basket, order image
 images/logo.png            full logo, original size (master)
 images/logo_720.png        full logo used in the hero
 images/knot_emblem.png     knot only, original size (master)
@@ -94,14 +94,14 @@ Open `js/products.js`.
     Crystal: "Amethyst",
     Rope: "Choose any rope colour",
     Closure: "Adjustable slider",
-    Size: "13–20 cm",
+    Size: "16 cm adjustable",
   },
 }
 ```
 
-4. **Wrist sizes and prices** — edit the `SIZES` list. Each entry is
-   `{ id, label, price }`. The chosen size sets the price on every card and in
-   the product popup, so products do not store a price.
+4. **Size and price** — the `SIZES` list has one fixed entry
+   `{ id, label, price }` (16 cm adjustable, ₱119). Change its price to update
+   every card, the popup and the basket; products do not store a price.
 5. **Sold out / restocking** — add `soldOut: true` to a product and it moves to
    the "Restocking soon" group at the bottom of the catalog, gets a "Sold out"
    badge and its order button is disabled. Delete the line when the stone is
@@ -112,13 +112,12 @@ Open `js/products.js`.
 
 ## Basket and order summary
 
-There is no checkout. Each popup asks for **wrist size** and **rope colour**, then
-adds the piece to a basket.
+There is no checkout. Each popup asks for **rope colour**, then adds the piece to a basket.
 
 - The basket is stored in `localStorage` (key `luckyloops-basket-v1`), so it
   survives a refresh. "Clear basket" empties it.
 - **Save image** builds a 1080 × 1200 PNG receipt with the logo, items, total and
-  the shop handles. It downloads as `lucky-loops-order.png`.
+  the shop handles. It downloads as `gawang-likaw-order.png`.
 - **Copy order** copies the same summary as plain text for Messenger or
   Instagram. If the browser blocks clipboard access (common on `file://`), a
   text box opens so the order can be copied manually.
@@ -147,8 +146,8 @@ No environment variables or server required.
 There is no database. The catalog is one file (`js/products.js`), so the
 whole site is a static upload:
 
-1. Edit `js/products.js` (add a crystal, mark one `soldOut: true`, change a
-   size price).
+1. Edit `js/products.js` (add a crystal, mark one `soldOut: true`, or change the
+   price in `SIZES`).
 2. Re-upload the folder to your host (Netlify Drop again, or `git push` for
    GitHub Pages / Vercel).
 3. The live site updates in seconds.
@@ -160,10 +159,10 @@ online.
 
 ## Notes
 
-- The 27 crystals are the real stock list. Their photos are still placeholder
-  tiles — add each stone photo and set `image` to show the real bead.
+- The 32 crystals are the catalogue: 24 have real card photos and 8 are marked
+  `soldOut: true` under "Restocking soon".
 - Ordering is "build a basket, then message us" style, so the site collects no
   payment details or customer data.
 - Natural stones vary in colour and pattern; the copy already says so.
-- Prices live in `SIZES` only — changing a size price updates the cards, the
-  popup and the basket total automatically.
+- The price lives in `SIZES` only — changing it updates the cards, the popup
+  and the basket total automatically.
